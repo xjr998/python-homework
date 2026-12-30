@@ -14,6 +14,7 @@
 - Python 3.12.10 x64 官方嵌入版已包含在 `runtime/python/`。所有第三方依赖位于 `runtime/python/Lib/site-packages/`，不建 venv，不使用系统 Python。
 - FFmpeg / FFprobe 在 `runtime/ffmpeg/bin/`，用于本人完成系统录屏后的转码；核心简历功能不需要音视频处理。
 - 为满足下载服务100MB单文件上限，两份FFmpeg二进制以 `runtime/ffmpeg/ffmpeg_payload.tar.xz` 随包保存。首次双击启动时由随包Python标准库解压到上述bin目录，并逐个核对SHA256；不下载任何内容。请预留至少1GB可用磁盘空间。
+- GitHub版本为适配官方接口的单文件限制，将同一压缩资产保存在 `runtime/ffmpeg/payload_parts/`。启动程序按 `payload_parts.json` 自动验证每块及整体SHA256，离线合并后再解压，无需手工拼接。ZIP版本的单文件资产与GitHub小块资产均支持。
 - 无 Key、无网络也可以使用本地降级模式。需要在线辅助时，编辑 `backend/.env`：把 `DEEPSEEK_API_KEY=大模型KEY` 的占位值换为自己的 Key。模型名称可在 `DEEPSEEK_MODEL` 中调整为账户实际支持的 DeepSeek 文本模型。
 - `.env` 只在本机保存。提交、转发或重新打包前恢复占位值；不要把真实 Key 发给任何人。
 - 启动校验发现缺库时，仅向项目 runtime 自动补装；正常完整解压后不需要联网安装。
